@@ -14,19 +14,19 @@ A multi-page website that raises awareness about climate change and encourages p
 - Terms & Conditions
 - Made By
 
-## Built With
+# Built With
 - HTML
 - CSS (in progress)
 - JavaScript (planned)
 
-## How to Run
+# How to Run
 1. Download or clone this repository
 2. Open `index.html` in a browser
 
-## Team
+# Team
 - Shubham Patil ([@amshubh2007](https://github.com/amshubh2007))
 - Krutayan Pandey ([@krutayan](https://github.com/krutayan))
 
 
-## Note
+# Note
 This is a student project. The donation form is a demo and does not collect real payments.
