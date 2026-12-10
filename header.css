@@ -28,16 +28,34 @@
             }
 
 
-            ul {
+            .nav {
                 list-style-type: none;
                 margin: 1px;
                 padding: 20px;
                 overflow: hidden;
                 background-color: #2E7D32;
             }
-            li {
+            .nav1 {
                 float: left;
             }
+            .navv {
+                list-style-type: none;
+                margin: 1px;
+                padding: 20px;
+                overflow: hidden;
+                background-color: #c6f3c8;
+            }
+            .navv1 {
+                float: left;
+            }
+            .link {
+                background-color: #c6f3c8;
+                color: rgb(131, 129, 129);
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+            }
+
             li a {
                 background-color: #2E7D32;
                 color: white;
