@@ -3,6 +3,11 @@
     <head>
         <title>Register Yourself</title>
         <link rel="stylesheet" href="header.css">
+        <style>
+            #check {
+                gap: 25px;
+            }
+        </style>
     </head>
     <header>
             <img src="images/logo.png" align="center" alt="Logo" width="200" height="100">
@@ -19,11 +24,120 @@
                 <li class="nav1"><a href="donate.html">Donate</a></li>                    
                 <li class="nav1"><a href="articles.html">Articles</a></li>
                 <li class="nav1"><a href="disasters.html">Disasters</a></li>
-                <li class="nav1"><a href="map.html">Plantation Map</a></li>
+                
                 <li class="nav1"><a href="about.html">About Us</a></li>
                 <li class="nav1"><a href="contact.html">Contact Us</a></li>
             </ul>
         </nav>
+        <body>
+            <h2 align="center">Become a Volunteer</h2>
+            <br> <hr> <hr> <br>
+            <form id="valunteer_form">
+                <fieldset>
+                    <legend>Personl Details</legend>
+                    <br>
+                    <label for="firstname">Full Name</label>
+                    <input type="text" id="firstname" placeholder="Full Name"> <br> <br>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Email"> <br> <br>
+                    <label for="phone">Phone Number</label>
+                    <input type="number" maxlength="10" id="phone" placeholder="Phn Number"> <br> <br>
+                    <label for="age">Age</label>
+                    <input type="number" id="age" min="12" max="80" placeholder="Age">
+
+                </fieldset>
+                <fieldset>
+                    <legend>How Would You Like to Help?</legend> <br>
+                    <div id="check">
+                    <label><input type="checkbox" >Awareness campaigns</label>
+                    <label><input type="checkbox">Tree planting</label>
+                    <label><input type="checkbox">Clean-up drives</label>
+                    <label><input type="checkbox">Social media and content</label>
+                    <label><input type="checkbox">Organising events</label> <br>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Availability</legend> <br>
+                    <label><input type="radio" >Weekdays</label>
+                    <label><input type="radio">Weekends</label>
+                    <label><input type="radio">Both</label> <br>
+                    <label for="hours">Hours per week</label> 
+                    <select id="hours">
+                        <option>1-2 hours</option>
+                        <option>3-5 hours</option>
+                        <option>5+ hours</option> <br>
+        
+                    </select> <br>
+
+                </fieldset>
+                <fieldset>
+                    <legend>About You</legend> <br>
+                    <label for="reason">Why do you want to join?</label>
+                    <textarea id="reason" placeholder="Write a few lines.." rows="4"> </textarea>
+                    
+                </fieldset>
+                <label><input type="checkbox" required>I agree to the Terms of Service</label>
+                <button type="button" onclick="validateForm()">Submit</button>
+                <button type="reset">Reset</button>
+
+
+
+            
+            </form>
+            <p id="message" ></p>
+            <script>
+                function validateForm() {
+                // call all two function
+                let nameValid=validateName();
+                let emailValid=validateEmail();
+                
+                // check all three function value if true than submit
+                if (nameValid && emailValid) {
+                    document.getElementById("message").innerHTML=
+                    "Registration Successful";
+                    document.getElementById("message").style.color="green";
+                }
+                else {
+                    document.getElementById("message").innerHTML=
+                    "Please correct the errors";
+                }
+            }
+            // name validation function
+            function validateName() {
+                let firstname=document.getElementById("firstname").value;
+                let namePattern=/^[A-Za-z]+$/;
+                if (firstname.length==0) {
+                    alert("First name cannot be empty.");
+                    document.getElementById("firstname").classList.remove("valid");
+                    document.getElementById("firstname").classList.add("invalid");
+                    return false;
+                }
+                else if (!namePattern.test(firstname)) {
+                    alert("First name must contain letters only");
+                    document.getElementById("firstname").classList.remove("valid");
+                    document.getElementById("firstname").classList.add("invalid");
+                    return false;
+                }
+                document.getElementById("firstname").classList.remove("invalid");
+                document.getElementById("firstname").classList.add("valid");
+                return true;
+            }
+            // email validation function
+            function validateEmail() {
+                let email=document.getElementById("email").value;
+                let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email.length==0) {
+                    alert("Email cannot be empty.")
+                    return false;
+                }
+                else if (!emailPattern.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return false;
+                }
+                return true;
+            }
+            </script>
+        </body>
         <footer>
             <nav>
                 <ul class="navv">

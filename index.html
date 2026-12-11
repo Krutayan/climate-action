@@ -3,6 +3,56 @@
     <head>
         <title>Climate Now</title>
         <link rel="stylesheet" href="header.css">
+        <style>
+            .hero_text {
+                background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+                                    url("images/1.png");
+                background-size: cover;
+                background-position: center;
+                min-height: 450px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: white;
+                padding: 20px;
+            }
+            .card_row {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+                margin: 0 auto;
+                justify-content: center;
+                
+            }
+            .card {
+                background: white;
+                width: 240px;
+                padding: 20px;
+                border-top: 5px solid #2E7D32;
+                border-radius: 8px;
+                text-align: center;
+            }
+            .sdg_row {
+                display: flex;
+                padding: 20px;
+                gap: 15px;
+                margin: 0 auto;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sdg {
+                background: white;
+                width: 240px;
+                padding: 20px;
+                border-top: 5px solid #2E7D32;
+                border-radius: 8px;
+                text-align: center;
+            }
+
+
+        </style>
         </head>
         <header>
             <img src="images/logo.png" align="center" alt="Logo" width="200" height="100">
@@ -19,11 +69,65 @@
                 <li class="nav1"><a href="donate.html">Donate</a></li>                    
                 <li class="nav1"><a href="articles.html">Articles</a></li>
                 <li class="nav1"><a href="disasters.html">Disasters</a></li>
-                <li class="nav1"><a href="map.html">Plantation Map</a></li>
+                
                 <li class="nav1"><a href="about.html">About Us</a></li>
                 <li class="nav1"><a href="contact.html">Contact Us</a></li>
             </ul>
         </nav>
+        <body>
+            <section class="hero">
+                <div class="hero_text">
+                    <h2>Act Today for a Greener Tomorrow</h2>
+                    <p>Small actions by many people can make a big difference. Learn, volunteer and help us build a cleaner future.</p>
+
+                </div>
+
+            </section>
+            <br> <hr> <hr> <br>
+            <section class="seclight">
+                <h2 align="center">Why It Matters</h2> <br>
+                <div class="card_row">
+                    <div class="card">
+                        <h3>Rising Temperatures</h3>
+                        <p>Heatwaves are getting longer and hotter in many places.</p>
+                    </div>
+                     <div class="card">
+                        <h3>Extreme Weather</h3>
+                        <p>Floods and storms are becoming harder to predict.</p>
+                    </div>
+                     <div class="card">
+                        <h3>Rising Seas</h3>
+                        <p>Coastal cities face a growing risk of flooding.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Lost Nature</h3>
+                        <p>Forests and wildlife are losing their habitats.</p>
+                    </div>
+                </div>
+            </section>
+            <br> <hr> <hr> <br>
+            <section class="sdg1">
+                <h2 align="center">SDG Mapping</h2>
+                <div class="sdg_row">
+                    <div class="sdg">
+                        <h3>SDG 7</h3>
+                        <h3>Affordable and Clean Energy</h3>
+                        <p>We encourage saving electricity and explain renewable energy.</p>
+                    </div>
+                     <div class="sdg">
+                        <h3>SDG 11</h3>
+                        <h3>Sustainable Cities and Communities</h3>
+                        <p>We cover coastal cities, floods and greener ways to travel.</p>
+                    </div>
+                     <div class="sdg">
+                        <h3>SDG 12</h3>
+                        <h3>Responsible Consumption and Production</h3>
+                        <p>We promote less plastic, less waste and smarter choices.</p>
+                    </div>
+                </div>
+                
+            </section>
+        </body>
         <footer>
             <div></div>
             <nav>

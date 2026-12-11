@@ -3,6 +3,59 @@
     <head>
         <title>Donation page</title>
         <link rel="stylesheet" href="header.css">
+
+        <script>
+            function validateForm() {
+            // call all two function
+            let nameValid=validateName();
+            let emailValid=validateEmail();
+           
+            // check all three function value if true than submit
+            if (nameValid && emailValid) {
+                document.getElementById("message").innerHTML=
+                "Registration Successful";
+                document.getElementById("message").style.color="green";
+            }
+            else {
+                document.getElementById("message").innerHTML=
+                "Please correct the errors";
+            }
+        }
+        // name validation function
+        function validateName() {
+            let firstname=document.getElementById("firstname").value;
+            let namePattern=/^[A-Za-z]+$/;
+            if (firstname.length==0) {
+                alert("First name cannot be empty.");
+                document.getElementById("firstname").classList.remove("valid");
+                document.getElementById("firstname").classList.add("invalid");
+                return false;
+            }
+            else if (!namePattern.test(firstname)) {
+                alert("First name must contain letters only");
+                document.getElementById("firstname").classList.remove("valid");
+                document.getElementById("firstname").classList.add("invalid");
+                return false;
+            }
+            document.getElementById("firstname").classList.remove("invalid");
+            document.getElementById("firstname").classList.add("valid");
+            return true;
+        }
+        // email validation function
+        function validateEmail() {
+            let email=document.getElementById("email").value;
+            let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.length==0) {
+                alert("Email cannot be empty.")
+                return false;
+            }
+            else if (!emailPattern.test(email)) {
+                alert("Please enter a valid email address.");
+                return false;
+            }
+            return true;
+        }
+        </script>
     </head>
      <header>
             <img src="images/logo.png" align="center" alt="Logo" width="200" height="100">
@@ -19,11 +72,86 @@
                 <li class="nav1"><a href="donate.html" class="active">Donate</a></li>                    
                 <li class="nav1"><a href="articles.html">Articles</a></li>
                 <li class="nav1"><a href="disasters.html">Disasters</a></li>
-                <li class="nav1"><a href="map.html">Plantation Map</a></li>
+                
                 <li class="nav1"><a href="about.html">About Us</a></li>
                 <li class="nav1"><a href="contact.html">Contact Us</a></li>
             </ul>
         </nav>
+        
+        <body>
+            <h2>1. Hero</h2>
+            <p>Heading: Support Climate Action</p>
+            <p>Every contribution, big or small, helps us plant trees, run awareness drives and keep our communities cleaner and greener. Thank you for standing with us.</p>
+            <h2>2. Where Your Money Goes</h2>
+            <P><b>Tree Plantation.</b> Funds saplings, soil and care for newly planted trees in our local area.</P>
+            <p><b>Awareness Drives.</b> Pays for posters, workshops and events in schools and colleges.</p>
+            <p><b>Clean-up Drives.</b> Provides gloves, bags and tools for beach and neighbourhood clean-ups.</p>
+          <h2>Donation Form</h2>
+          <br><hr><br>
+            <form id="donation">
+              <fieldset>
+                  <legend>Choose Amount</legend>
+                  <lebel><input type="radio">100rs. </lebel>
+                  <lebel><input type="radio">250rs. </lebel>
+                  <lebel><input type="radio">500rs. </lebel>
+                  <lebel><input type="radio">1000rs. </lebel>
+              </fieldset>
+              <br>
+              <fieldset>
+                  <legend>Custom Amount</legend>
+                  <label><input type="text"">Custom</label>
+              </fieldset>
+              <fieldset>
+                  <legend>Donation type</legend>
+                  <lebel><input type="radio">Month</lebel>
+                  <lebel><input type="radio"><One-time></lebel>
+              </fieldset>
+              <fieldset>
+                <legend>Cause</legend>
+                <lebel>
+                    <select id="dropdown">
+                        <option>Tree Plantation</option>
+                        <option>Awareness Drives</option>
+                        <option>Clean-up Drives</option>
+                    </select>
+                </lebel>
+            </fieldset>
+            <fieldset>
+                <legend>Personl Details</legend>
+                <label for="firstname">Full Name</label>
+                <input type="text" id="firstname" placeholder="Full Name">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Email">
+                <label for="phone">Phone Number</label>
+                <input type="number" maxlength="10" id="phone" placeholder="Phn Number">
+                <label for="age">Age</label>
+                <input type="number" id="age" min="12" max="80" placeholder="Age">
+
+            </fieldset>
+            <button type="button" onclick="validateForm()">submit</button>
+            <button type="reset">reset</button>
+
+          </form>
+          <div id="message"></div>
+          <h2>4. Impact Numbers (clearly labelled sample)</h2>
+          <h4>What Your Donation Could Do</h4>
+          <ul type="disc">
+              <li>Rs 100 could help plant and protect 2 saplings</li>
+              <li>Rs 250 could provide materials for a classroom awareness session</li>
+              <li>Rs 500 could supply equipment for a neighbourhood clean-up</li>
+              <li>Rs 1000 could support a full community tree-planting day</li>
+          </ul>
+          <h2>5. Other Ways to Help</h2>
+            <ul>
+              <li><b>Volunteer:</b> Give your time and join our team. (Link to the Volunteer page.)</li>
+              <li><b>Spread the word:</b> Share our articles with friends and family.</li>
+              <li><b>Change a habit:</b>Choose one everyday action and stick to it for a month.</li>
+              <li><b>Write to us:</b>Have an idea? Contact us. (Link to the Contact page.)</li>
+            </ul>
+            <h2>6. Donation FAQ</h2>
+              <P><b>Is my donation tax-deductible?</b> No. ClimateNow is a student project and is not a registered charity, so no tax receipts are issued.</P>
+              <p><b>Is my payment information safe?</b> No payment information is collected on this website, and none should be entered.</p>
+        </body>
         <footer>
            <ul class="navv">
                     <li class="navv1"><a class="link" href="faq.html">FAQ</a></li>
